@@ -241,7 +241,7 @@ class VoiceAssistantViewModel(application: Application) :
 
     private companion object {
         const val TAG = "VoiceAssistantVM"
-        const val PREF_API_KEY = "gemini_api_key"
+        const val PREF_API_KEY = "AQ.Ab8RN6Ju7mx3XM4Elu8yvmhZvBkmh-vBRGO18sKQZKsDc-gPtw"
         const val PREF_LANG = "speech_language"
     }
 }
