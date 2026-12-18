@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.padding
@@ -31,27 +30,19 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -60,9 +51,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.PasswordVisualTransformation
-import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -113,7 +101,6 @@ fun AssistantTheme(content: @Composable () -> Unit) {
 fun AssistantScreen(vm: VoiceAssistantViewModel) {
     val ui by vm.ui.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    var showKey by remember { mutableStateOf(false) }
 
     val permissionLauncher = rememberLauncherForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -138,7 +125,8 @@ fun AssistantScreen(vm: VoiceAssistantViewModel) {
                 .fillMaxSize()
                 .verticalScroll(rememberScrollState())
                 .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
         ) {
             Text("Voice App Launcher", fontSize = 26.sp, fontWeight = FontWeight.Bold, color = Color.White)
             Text(
@@ -147,9 +135,9 @@ fun AssistantScreen(vm: VoiceAssistantViewModel) {
                 modifier = Modifier.padding(top = 6.dp)
             )
 
-            Spacer(Modifier.height(36.dp))
+            Spacer(Modifier.height(40.dp))
             MicButton(ui.state, onClick = ::onMic)
-            Spacer(Modifier.height(24.dp))
+            Spacer(Modifier.height(28.dp))
 
             Text(
                 ui.status, fontSize = 20.sp, fontWeight = FontWeight.Medium,
@@ -162,7 +150,7 @@ fun AssistantScreen(vm: VoiceAssistantViewModel) {
                 )
             }
 
-            Spacer(Modifier.height(32.dp))
+            Spacer(Modifier.height(36.dp))
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                 SpeechLanguage.entries.forEach { lang ->
@@ -173,27 +161,6 @@ fun AssistantScreen(vm: VoiceAssistantViewModel) {
                     )
                 }
             }
-
-            Spacer(Modifier.height(20.dp))
-
-            OutlinedTextField(
-                value = ui.apiKey,
-                onValueChange = vm::onApiKeyChange,
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Gemini API key") },
-                supportingText = { Text("Optional. Without it (or offline) local fuzzy matching is used.") },
-                singleLine = true,
-                visualTransformation = if (showKey) VisualTransformation.None else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password),
-                trailingIcon = {
-                    IconButton(onClick = { showKey = !showKey }) {
-                        Icon(
-                            if (showKey) Icons.Rounded.VisibilityOff else Icons.Rounded.Visibility,
-                            contentDescription = if (showKey) "Hide key" else "Show key"
-                        )
-                    }
-                }
-            )
         }
     }
 }
@@ -263,3 +230,4 @@ fun MicButton(state: AssistantState, onClick: () -> Unit) {
         }
     }
 }
+
